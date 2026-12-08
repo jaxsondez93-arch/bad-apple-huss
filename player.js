@@ -114,11 +114,14 @@ async function togglePlayback() {
 
 start.addEventListener('click', togglePlayback);
 document.querySelector('#toggle').addEventListener('click', togglePlayback);
-film.addEventListener('loadedmetadata', () => {
+function loadDuration() {
+  if (!Number.isFinite(film.duration)) return;
   seek.max = film.duration;
   seek.disabled = false;
   duration.textContent = formatTime(film.duration);
-});
+}
+film.addEventListener('loadedmetadata', loadDuration);
+loadDuration();
 film.addEventListener('playing', () => {
   started = true;
   start.hidden = true;
@@ -141,6 +144,7 @@ film.addEventListener('timeupdate', () => {
   position.textContent = formatTime(film.currentTime);
 });
 film.addEventListener('error', () => report('The video file could not be loaded.'));
+if (film.error) report('The video file could not be loaded.');
 seek.addEventListener('input', () => { film.currentTime = Number(seek.value); });
 mute.addEventListener('click', () => { film.muted = !film.muted; });
 film.addEventListener('volumechange', () => {
