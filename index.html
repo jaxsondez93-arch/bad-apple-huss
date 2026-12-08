@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121110">
+  <meta name="description" content="Bad Apple!! rebuilt with HUSS lettering and a one-sample soundtrack.">
+  <title>Bad Apple!! / HUSS EDIT</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="player.js" type="module"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow"><span>◆</span> THE HUSS CUT <span class="rule" aria-hidden="true"></span> 01 / 01</p>
+      <h1>Bad Apple<span>!!</span></h1>
+      <p class="subtitle">Drawn in HUSS. Played in HUSS.</p>
+    </header>
+    <section id="projector" aria-label="Bad Apple remix player">
+      <div class="stage">
+        <canvas id="picture" width="1200" height="900" aria-label="Bad Apple animation drawn with HUSS lettering"></canvas>
+        <button id="start" class="start" type="button" aria-label="Play remix"><span aria-hidden="true">▶</span> Play remix</button>
+        <video id="film" src="huss-cut.mp4" preload="metadata" playsinline hidden></video>
+      </div>
+      <div class="controls">
+        <button id="toggle" type="button" aria-label="Play or pause"><span id="transport">Play</span></button>
+        <span id="position" class="time">0:00</span>
+        <input id="seek" type="range" min="0" max="0" step="0.1" value="0" aria-label="Seek" disabled>
+        <span id="duration" class="time">–:––</span>
+        <button id="mute" type="button" aria-pressed="false">Mute</button>
+        <button id="fullscreen" type="button">Fullscreen</button>
+      </div>
+      <p id="status" role="status" class="status" hidden></p>
+      <noscript>JavaScript is required for the text renderer. <a href="huss-cut.mp4">Play the remix as an MP4</a>.</noscript>
+    </section>
+    <footer>
+      <p>Based on <strong>Bad Apple!! feat. nomico</strong> · Huss vocal by <a href="https://www.tiktok.com/@larpniverse">@larpniverse</a></p>
+      <a href="https://github.com/jaxsondez93-arch/bad-apple-huss">Source on GitHub ↗</a>
+    </footer>
+  </main>
+</body>
+</html>
